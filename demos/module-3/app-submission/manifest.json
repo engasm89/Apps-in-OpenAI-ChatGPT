@@ -1,0 +1,56 @@
+{
+  "name": "Time Left",
+  "description": "Shows remaining time in the current day, week, month, and year using a ChatGPT app widget and MCP tool output.",
+  "version": "1.0.1",
+  "author": {
+    "name": "ChatGPT Apps Developer",
+    "email": "developer@example.com",
+    "website": "https://example.com"
+  },
+  "category": "Productivity",
+  "tags": ["time", "progress", "productivity", "calendar", "utility"],
+  "homepage": "https://time-left.example.com",
+  "repository": "https://github.com/your-org/time-left-chatgpt-app",
+  "license": "MIT",
+  "chatgpt_integration": {
+    "api_version": "1.0",
+    "tools": ["get_time_remaining"],
+    "resources": ["time-left-widget"],
+    "permissions": [
+      {
+        "name": "time_context",
+        "description": "Use local/runtime time context to calculate remaining day, week, month, and year values.",
+        "required": true,
+        "user_control": false
+      }
+    ]
+  },
+  "technical_requirements": {
+    "runtime": "python_mcp_server_plus_widget",
+    "response_time_target": "<2000ms",
+    "uptime_requirement": "99.9%",
+    "error_handling": "graceful_tool_errors_and_fallback_render"
+  },
+  "compliance": {
+    "data_minimization": true,
+    "privacy_policy": "https://time-left.example.com/privacy",
+    "terms_of_service": "https://time-left.example.com/terms",
+    "gdpr_compliant": true,
+    "ccpa_compliant": true,
+    "children_privacy": false
+  },
+  "assets": {
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      "assets/screenshot-1.svg",
+      "assets/screenshot-2.svg",
+      "assets/screenshot-3.svg"
+    ]
+  },
+  "submission": {
+    "status": "ready_for_review",
+    "submission_date": "2026-04-22",
+    "review_priority": "normal",
+    "test_instructions": "Invoke get_time_remaining and verify day/week/month/year fields are rendered in the widget."
+  }
+}

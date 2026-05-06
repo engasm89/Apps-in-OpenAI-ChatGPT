@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-04-26T09:45:39.186Z",
+  "lineage": {
+    "module2ReadyForDemo3": true,
+    "module2ToolIdentity": "get_time_remaining",
+    "module3ToolIdentity": "get_time_remaining"
+  },
+  "consumedHandoff": {
+    "ready_for_demo3": true,
+    "final_boundary_statement": "Module 2 ends at build and verification readiness; Module 3 begins submission and review lifecycle.",
+    "verification_evidence": {
+      "inspector_command": "npx @modelcontextprotocol/inspector@latest --server-url http://localhost:8000/mcp --transport http",
+      "required_readout": [
+        "One request line for get_time_remaining",
+        "One response line with day/week/month/year fields"
+      ]
+    }
+  },
+  "submissionReadiness": {
+    "metadata": "pass",
+    "visuals": "pass",
+    "reliabilityNotes": "pass"
+  },
+  "reviewWorkflow": {
+    "feedbackResult": {
+      "success": true,
+      "feedbackId": "feedback_demo3_time_left",
+      "nextSteps": [
+        {
+          "priority": "high",
+          "action": "Update permission descriptions",
+          "details": "Make permission language explicit for time-context usage in get_time_remaining",
+          "estimatedTime": "2-4 hours",
+          "resources": [
+            "manifest.json",
+            "listing description"
+          ]
+        }
+      ],
+      "deadline": "2026-05-10T09:45:39.185Z"
+    },
+    "fixResult": {
+      "success": true,
+      "feedbackId": "feedback_demo3_time_left",
+      "fixes": [
+        {
+          "success": true,
+          "fixId": "documentation_update",
+          "documents": [
+            {
+              "success": true,
+              "document": "manifest",
+              "type": "json",
+              "changes": 1,
+              "updated": true
+            }
+          ]
+        }
+      ],
+      "readyForResubmission": true
+    }
+  },
+  "maintenanceWorkflow": {
+    "planned": {
+      "success": true,
+      "updateId": "update_demo3_time_left",
+      "estimatedDeploymentTime": 30000,
+      "nextSteps": [
+        "Run pre-deployment checks",
+        "Create system backup",
+        "Deploy code changes",
+        "Apply listing metadata updates",
+        "Warm up caches",
+        "Restart services",
+        "Run post-deployment verification",
+        "Begin monitoring",
+        "Attach maintenance note for Module 4 compliance review"
+      ]
+    },
+    "deployed": {
+      "success": true,
+      "updateId": "update_demo3_time_left",
+      "version": "1.0.1",
+      "deploymentTime": 0,
+      "metrics": {
+        "deploymentId": "update_demo3_time_left",
+        "version": "1.0.1",
+        "deploymentTime": 1,
+        "success": true,
+        "rollbackAvailable": false
+      }
+    }
+  }
+}

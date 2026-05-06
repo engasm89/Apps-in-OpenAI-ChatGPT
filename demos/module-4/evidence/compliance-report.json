@@ -1,0 +1,219 @@
+{
+  "timestamp": "2026-04-26T09:45:39.660Z",
+  "lineage": {
+    "module2ReadyForDemo3": true,
+    "module2ToolIdentity": "get_time_remaining",
+    "module3ResubmissionReady": true
+  },
+  "phase1_fail_state": {
+    "score": null,
+    "status": "compliant",
+    "totalViolations": 11,
+    "criticalViolations": 6,
+    "violations": [
+      {
+        "type": "data_minimization_violation",
+        "category": "unnecessary_data_collection",
+        "severity": "high",
+        "description": "Collecting data that is not necessary for core functionality",
+        "evidence": {
+          "unnecessaryFields": [
+            "device_id"
+          ],
+          "count": 1,
+          "timestamp": "2026-04-26T09:45:39.659Z"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "data_minimization_violation",
+        "category": "excessive_retention",
+        "severity": "medium",
+        "description": "Data retention period for session exceeds recommended maximum",
+        "evidence": {
+          "dataType": "session",
+          "currentPeriod": "30_days",
+          "maxPeriod": "session_end",
+          "excessDays": 30
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "data_minimization_violation",
+        "category": "excessive_retention",
+        "severity": "medium",
+        "description": "Data retention period for preferences exceeds recommended maximum",
+        "evidence": {
+          "dataType": "preferences",
+          "currentPeriod": "365_days",
+          "maxPeriod": "30_days",
+          "excessDays": 335
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "data_minimization_violation",
+        "category": "excessive_retention",
+        "severity": "medium",
+        "description": "Data retention period for analytics exceeds recommended maximum",
+        "evidence": {
+          "dataType": "analytics",
+          "currentPeriod": "365_days",
+          "maxPeriod": "90_days",
+          "excessDays": 275
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "data_minimization_violation",
+        "category": "explicit_consent",
+        "severity": "critical",
+        "description": "Missing or inadequate explicit consent",
+        "evidence": {
+          "checkName": "explicit_consent",
+          "timestamp": "2026-04-26T09:45:39.660Z",
+          "method": "automated_scan",
+          "confidence": "high"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "data_minimization_violation",
+        "category": "informed_consent",
+        "severity": "critical",
+        "description": "Missing or inadequate informed consent",
+        "evidence": {
+          "checkName": "informed_consent",
+          "timestamp": "2026-04-26T09:45:39.660Z",
+          "method": "automated_scan",
+          "confidence": "high"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "data_minimization_violation",
+        "category": "revocable_consent",
+        "severity": "critical",
+        "description": "Missing or inadequate revocable consent",
+        "evidence": {
+          "checkName": "revocable_consent",
+          "timestamp": "2026-04-26T09:45:39.660Z",
+          "method": "automated_scan",
+          "confidence": "high"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "tracking_violation",
+        "category": "hidden_identifiers",
+        "severity": "critical",
+        "description": "Prohibited tracking method detected: hidden_identifiers",
+        "evidence": {
+          "checkName": "hidden_identifiers",
+          "timestamp": "2026-04-26T09:45:39.660Z",
+          "method": "automated_scan",
+          "confidence": "high"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "tracking_violation",
+        "category": "fingerprinting",
+        "severity": "critical",
+        "description": "Prohibited tracking method detected: fingerprinting",
+        "evidence": {
+          "checkName": "fingerprinting",
+          "timestamp": "2026-04-26T09:45:39.660Z",
+          "method": "automated_scan",
+          "confidence": "high"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "tracking_violation",
+        "category": "behavioral_profiling",
+        "severity": "critical",
+        "description": "Prohibited tracking method detected: behavioral_profiling",
+        "evidence": {
+          "checkName": "behavioral_profiling",
+          "timestamp": "2026-04-26T09:45:39.660Z",
+          "method": "automated_scan",
+          "confidence": "high"
+        },
+        "fixRequired": true
+      },
+      {
+        "type": "tracking_violation",
+        "category": "missing_tracking_disclosure",
+        "severity": "high",
+        "description": "Tracking not disclosed to users",
+        "evidence": {
+          "missingDisclosure": true
+        },
+        "fixRequired": true
+      }
+    ]
+  },
+  "remediation": {
+    "removedHiddenTracking": true,
+    "disabledFingerprinting": true,
+    "disabledBehavioralProfiling": true,
+    "enabledExplicitConsent": true,
+    "enabledInformedConsent": true,
+    "enabledRevocableConsent": true
+  },
+  "phase2_pass_state": {
+    "score": null,
+    "status": "compliant",
+    "totalViolations": 0,
+    "criticalViolations": 0,
+    "violations": []
+  },
+  "privacyByDesign": {
+    "originalData": {
+      "userId": "time-left-user-001",
+      "email": "demo@example.com",
+      "phone": "+1-555-0100",
+      "preferences": [
+        "time_format_24h"
+      ],
+      "location": "UTC+03:00"
+    },
+    "minimizedData": {
+      "userId": "time-left-user-001",
+      "preferences": [
+        "time_format_24h"
+      ],
+      "location": "UTC+03:00"
+    },
+    "anonymizedData": {
+      "userId": "user_20mvjp",
+      "email": "demo@example.com",
+      "phone": "+1-555-0100",
+      "preferences": [
+        "time_format_24h"
+      ],
+      "location": "UTC+03:00"
+    },
+    "privacyImpact": {
+      "score": 50,
+      "level": "poor",
+      "sensitiveFieldsCollected": 2,
+      "totalFieldsCollected": 5,
+      "recommendations": [
+        {
+          "priority": "high",
+          "category": "data_minimization",
+          "action": "Remove sensitive data collection",
+          "details": "Eliminate collection of 2 sensitive fields"
+        },
+        {
+          "priority": "medium",
+          "category": "data_minimization",
+          "action": "Reduce data collection scope",
+          "details": "Limit data collection to essential functionality only"
+        }
+      ]
+    }
+  }
+}

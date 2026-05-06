@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo 2.1 Todo Widget</title>
+    <style>
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        margin: 0;
+        padding: 14px;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      .card {
+        background: #111827;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      h2 {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+      label {
+        display: block;
+        margin: 6px 0 4px;
+        font-size: 12px;
+        color: #cbd5e1;
+      }
+      input, select, button {
+        font-size: 13px;
+        border-radius: 6px;
+        border: 1px solid #475569;
+        background: #0b1220;
+        color: #e2e8f0;
+        padding: 7px 8px;
+      }
+      input, select {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      button {
+        cursor: pointer;
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+      pre {
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 10px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .status-ok {
+        color: #22c55e;
+      }
+      .status-fallback {
+        color: #fbbf24;
+      }
+      .row {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Demo 2.1 Todo Widget</h1>
+      <div id="runtimeStatus"></div>
+      <div id="backendStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>Add Todo</h2>
+      <label for="titleInput">Title</label>
+      <input id="titleInput" placeholder="Prepare module 3 handoff" />
+      <button id="addBtn">Add Todo</button>
+      <button id="listBtn">Refresh List</button>
+    </div>
+
+    <div class="card">
+      <h2>Update / Delete</h2>
+      <div class="row">
+        <div>
+          <label for="idInput">Todo ID</label>
+          <input id="idInput" placeholder="1" />
+        </div>
+        <div>
+          <label for="filterSelect">List Filter</label>
+          <select id="filterSelect">
+            <option value="all">all</option>
+            <option value="open">open</option>
+            <option value="completed">completed</option>
+          </select>
+        </div>
+      </div>
+      <button id="completeBtn">Complete Todo</button>
+      <button id="deleteBtn">Delete Todo</button>
+    </div>
+
+    <div class="card">
+      <h2>Structured Output</h2>
+      <pre id="output">Run a tool call to render output here.</pre>
+    </div>
+
+    <script>
+      const outputEl = document.getElementById("output");
+      const runtimeStatusEl = document.getElementById("runtimeStatus");
+      const backendStatusEl = document.getElementById("backendStatus");
+      const params = new URLSearchParams(window.location.search);
+      const backendBase = params.get("backend") || "http://localhost:8787";
+
+      function setRuntimeStatus() {
+        if (window.openai && typeof window.openai.callTool === "function") {
+          runtimeStatusEl.innerHTML = "<strong class='status-ok'>window.openai runtime:</strong> available (ChatGPT bridge active)";
+        } else {
+          runtimeStatusEl.innerHTML = "<strong class='status-fallback'>window.openai runtime:</strong> not available (using local API fallback)";
+        }
+        backendStatusEl.textContent = `Backend base: ${backendBase}`;
+      }
+
+      function renderStructured(payload) {
+        outputEl.textContent = JSON.stringify(payload, null, 2);
+      }
+
+      async function callTool(name, args) {
+        if (window.openai && typeof window.openai.callTool === "function") {
+          const result = await window.openai.callTool(name, args);
+          const structured = result && result.structuredContent ? result.structuredContent : result;
+          renderStructured(structured);
+          return structured;
+        }
+
+        const res = await fetch(`${backendBase}/api/tools/${name}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ arguments: args })
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          throw new Error(json.error || "Tool call failed");
+        }
+        renderStructured(json.structuredContent || json);
+        return json.structuredContent || json;
+      }
+
+      window.addEventListener("openai:set_globals", (event) => {
+        const toolOutput = event.detail && event.detail.globals && event.detail.globals.toolOutput;
+        if (toolOutput) {
+          renderStructured(toolOutput);
+        }
+      });
+
+      document.getElementById("addBtn").addEventListener("click", async () => {
+        try {
+          const title = document.getElementById("titleInput").value;
+          await callTool("add_todo", { title });
+        } catch (error) {
+          renderStructured({ ok: false, error: error.message });
+        }
+      });
+
+      document.getElementById("listBtn").addEventListener("click", async () => {
+        try {
+          const filter = document.getElementById("filterSelect").value;
+          await callTool("list_todos", { filter });
+        } catch (error) {
+          renderStructured({ ok: false, error: error.message });
+        }
+      });
+
+      document.getElementById("completeBtn").addEventListener("click", async () => {
+        try {
+          const id = document.getElementById("idInput").value;
+          await callTool("complete_todo", { id });
+        } catch (error) {
+          renderStructured({ ok: false, error: error.message });
+        }
+      });
+
+      document.getElementById("deleteBtn").addEventListener("click", async () => {
+        try {
+          const id = document.getElementById("idInput").value;
+          await callTool("delete_todo", { id });
+        } catch (error) {
+          renderStructured({ ok: false, error: error.message });
+        }
+      });
+
+      setRuntimeStatus();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Briefing App - ChatGPT Integration</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        .app-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .demo-controls {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            font-weight: 500;
+            color: #2c3e50;
+            min-width: 80px;
+        }
+
+        input, select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .status-indicator {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-connected {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-standalone {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .app-content {
+            padding: 0;
+        }
+
+        .info-panel {
+            padding: 20px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            margin: 20px;
+            border-radius: 6px;
+        }
+
+        .info-title {
+            font-weight: 600;
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+
+        .info-text {
+            color: #424242;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .demo-section {
+            margin: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .demo-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .control-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            label {
+                min-width: auto;
+            }
+
+            input, select, button {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="app-title">Daily Briefing App</h1>
+            <p class="app-subtitle">ChatGPT Integration Demo with window.openai API</p>
+        </header>
+
+        <div class="demo-controls">
+            <div class="control-group">
+                <label>Status:</label>
+                <div id="status-indicator" class="status-indicator status-disconnected">Disconnected</div>
+            </div>
+            
+            <div class="control-group">
+                <label>Location:</label>
+                <input type="text" id="location-input" value="San Francisco" placeholder="Enter city name">
+                <label>Date:</label>
+                <input type="date" id="date-input">
+            </div>
+            
+            <div class="control-group">
+                <label>Interests:</label>
+                <select id="interests-select" multiple>
+                    <option value="Technology" selected>Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Health">Health</option>
+                    <option value="Environment">Environment</option>
+                    <option value="Education">Education</option>
+                    <option value="Sports">Sports</option>
+                </select>
+                <button id="generate-btn" onclick="generateBriefing()">Generate Briefing</button>
+                <button id="refresh-btn" onclick="refreshBriefing()">Refresh</button>
+            </div>
+        </div>
+
+        <div class="app-content">
+            <daily-briefing-component id="briefing-component"></daily-briefing-component>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-title">ChatGPT Integration Status</div>
+            <div class="info-text" id="integration-info">
+                This app is running in standalone mode. When embedded in ChatGPT, it will use the window.openai API for seamless integration.
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>Demo Features</h3>
+            <ul class="feature-list">
+                <li><span class="feature-icon">web_component</span> Custom Web Component with Shadow DOM</li>
+                <li><span class="feature-icon">api</span> window.openai API Integration</li>
+                <li><span class="feature-icon">mcp</span> MCP Server Tool Calls</li>
+                <li><span class="feature-icon">responsive</span> Responsive Design</li>
+                <li><span class="feature-icon">error_handling</span> Error Handling & Loading States</li>
+                <li><span class="feature-icon">refresh</span> Real-time Data Refresh</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h3>window.openai API Usage</h3>
+            <div class="code-block">
+// Tool Registration
+window.openai.tools = {
+  generate_daily_briefing: this.handleGenerateBriefing.bind(this),
+  get_briefing_template: this.handleGetTemplate.bind(this)
+};
+
+// Message Handling
+window.openai.onMessage = this.handleChatGPTMessage.bind(this);
+
+// Ready Notification
+window.openai.ready({
+  type: 'daily-briefing-app',
+  capabilities: ['generate_briefing', 'display_briefing', 'refresh_data']
+});
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the web component -->
+    <script src="daily-briefing-component.js"></script>
+    
+    <script>
+        // Initialize the demo
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDemo();
+        });
+
+        function initializeDemo() {
+            // Set today's date as default
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date-input').value = today;
+
+            // Check ChatGPT integration
+            checkChatGPTIntegration();
+            
+            // Initialize component
+            const component = document.getElementById('briefing-component');
+            console.log('Daily Briefing Component initialized');
+        }
+
+        function checkChatGPTIntegration() {
+            const statusIndicator = document.getElementById('status-indicator');
+            const integrationInfo = document.getElementById('integration-info');
+
+            if (typeof window.openai !== 'undefined') {
+                statusIndicator.className = 'status-indicator status-connected';
+                statusIndicator.textContent = 'Connected to ChatGPT';
+                integrationInfo.textContent = 'Successfully connected to ChatGPT! The app can now communicate with ChatGPT using the window.openai API.';
+            } else {
+                statusIndicator.className = 'status-indicator status-standalone';
+                statusIndicator.textContent = 'Standalone Mode';
+                integrationInfo.textContent = 'This app is running in standalone mode. When embedded in ChatGPT, it will use the window.openai API for seamless integration.';
+            }
+        }
+
+        async function generateBriefing() {
+            const component = document.getElementById('briefing-component');
+            const location = document.getElementById('location-input').value;
+            const date = document.getElementById('date-input').value;
+            const interestsSelect = document.getElementById('interests-select');
+            const interests = Array.from(interestsSelect.selectedOptions).map(option => option.value);
+
+            const generateBtn = document.getElementById('generate-btn');
+            const refreshBtn = document.getElementById('refresh-btn');
+            
+            // Disable buttons during generation
+            generateBtn.disabled = true;
+            refreshBtn.disabled = true;
+            generateBtn.textContent = 'Generating...';
+
+            try {
+                await component.handleGenerateBriefing({
+                    location: location || 'San Francisco',
+                    date: date,
+                    interests: interests
+                });
+            } catch (error) {
+                console.error('Error generating briefing:', error);
+                alert('Error generating briefing: ' + error.message);
+            } finally {
+                // Re-enable buttons
+                generateBtn.disabled = false;
+                refreshBtn.disabled = false;
+                generateBtn.textContent = 'Generate Briefing';
+            }
+        }
+
+        async function refreshBriefing() {
+            const component = document.getElementById('briefing-component');
+            const refreshBtn = document.getElementById('refresh-btn');
+            
+            // Disable button during refresh
+            refreshBtn.disabled = true;
+            refreshBtn.textContent = 'Refreshing...';
+
+            try {
+                await component.refreshBriefing();
+            } catch (error) {
+                console.error('Error refreshing briefing:', error);
+                alert('Error refreshing briefing: ' + error.message);
+            } finally {
+                // Re-enable button
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = 'Refresh';
+            }
+        }
+
+        // Simulate window.openai for testing (if not in ChatGPT environment)
+        if (typeof window.openai === 'undefined') {
+            window.openai = {
+                tools: {},
+                onMessage: null,
+                ready: function(config) {
+                    console.log('Simulated ChatGPT ready:', config);
+                }
+            };
+
+            // Simulate receiving messages from ChatGPT
+            window.simulateChatGPTMessage = function(message) {
+                const component = document.getElementById('briefing-component');
+                if (component && window.openai.onMessage) {
+                    window.openai.onMessage(message);
+                }
+            };
+
+            // Add demo buttons for testing
+            setTimeout(() => {
+                const demoSection = document.querySelector('.demo-section');
+                const demoButtons = document.createElement('div');
+                demoButtons.innerHTML = `
+                    <h4>ChatGPT Simulation (for testing)</h4>
+                    <button onclick="simulateGenerateBriefing()">Simulate: Generate Briefing</button>
+                    <button onclick="simulateRefresh()">Simulate: Refresh Data</button>
+                    <button onclick="simulateUpdatePreferences()">Simulate: Update Preferences</button>
+                `;
+                demoSection.appendChild(demoButtons);
+            }, 1000);
+        }
+
+        // Simulation functions
+        window.simulateGenerateBriefing = function() {
+            window.simulateChatGPTMessage({
+                type: 'generate_briefing',
+                params: {
+                    location: document.getElementById('location-input').value,
+                    date: document.getElementById('date-input').value,
+                    interests: Array.from(document.getElementById('interests-select').selectedOptions).map(option => option.value)
+                }
+            });
+        };
+
+        window.simulateRefresh = function() {
+            window.simulateChatGPTMessage({
+                type: 'refresh'
+            });
+        };
+
+        window.simulateUpdatePreferences = function() {
+            window.simulateChatGPTMessage({
+                type: 'update_preferences',
+                params: {
+                    interests: ['Technology', 'Business'],
+                    location: 'San Francisco'
+                }
+            });
+        };
+    </script>
+</body>
+</html>

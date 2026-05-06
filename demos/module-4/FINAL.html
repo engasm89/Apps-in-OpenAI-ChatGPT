@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 4 FINAL - Time Left Compliance in Practice</title>
+    <style>
+      :root { --bg: #0b1220; --panel: #111a2e; --line: #2a3d66; --text: #eaf0ff; --muted: #b8c4ef; --ok: #4caf50; --warn: #ff9800; --bad: #f44336; }
+      body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); background: linear-gradient(180deg, #09101d 0%, #0f1b35 100%); }
+      main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+      section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+      h1, h2 { margin: 0 0 10px; }
+      p, li { color: var(--muted); line-height: 1.6; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+      .ok { color: var(--ok); font-weight: 700; }
+      .warn { color: var(--warn); font-weight: 700; }
+      .bad { color: var(--bad); font-weight: 700; }
+      code { color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Module 4 FINAL: Time Left Compliance in Practice (Live-First)</h1>
+        <p><strong>Terminal objective:</strong> Ensure safety, privacy, and compliance for the Time Left app listing.</p>
+      </section>
+
+      <section>
+        <h2>Success Criteria</h2>
+        <ul>
+          <li>Show policy and intent-aligned behavior checks.</li>
+          <li>Show data minimization and explicit consent checks.</li>
+          <li>Show visible fail state, apply fix, and show pass state.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Discovery Path (Evidence-Safe)</h2>
+        <ul>
+          <li>Path A: continue from Module 3 review and maintenance outputs.</li>
+          <li>Path B: open compliance workflow using Time Left listing artifacts.</li>
+          <li>Identity drift from Time Left is not allowed.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Live Flow</h2>
+        <ol>
+          <li>Run policy checks first (intent alignment, behavior boundaries, transparency).</li>
+          <li>Run privacy checks (minimum data fields, consent control, clear notice).</li>
+          <li>Present fail state (example: hidden tracking identifier detected).</li>
+          <li>Apply remediation and re-run checks to show pass.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Objective Evidence (Required On Record)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Outline Requirement</th>
+              <th>Proof Artifact</th>
+              <th>Pass Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Follow usage policies and predictable behavior for Time Left</td>
+              <td>Policy checklist with intent alignment and transparency checks</td>
+              <td><span class="ok">Pass:</span> policy checks shown and narrated</td>
+            </tr>
+            <tr>
+              <td>Implement data minimization</td>
+              <td>Field-level check proving only required data is collected</td>
+              <td><span class="ok">Pass:</span> extra fields identified/removed</td>
+            </tr>
+            <tr>
+              <td>Provide explicit consent and clear privacy notice</td>
+              <td>Consent toggle and notice checkpoint before submission/action</td>
+              <td><span class="ok">Pass:</span> explicit consent flow shown</td>
+            </tr>
+            <tr>
+              <td>Prevent hidden tracking and profiling misuse</td>
+              <td>Audit panel showing violation detection</td>
+              <td><span class="warn">Required:</span> fail state must be shown first</td>
+            </tr>
+            <tr>
+              <td>Show corrective action when expectations are violated</td>
+              <td>Fix action + re-run audit + pass-state result</td>
+              <td><span class="ok">Pass:</span> complete fail -> fix -> pass sequence shown</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Execution Commands</h2>
+        <ul>
+          <li>Generate evidence: <code>node scripts/run-demo4-compliance.js</code></li>
+          <li>Validate continuity: <code>node scripts/validate-demo4-continuity.js</code></li>
+          <li>Primary artifact: <code>demos/module-4/evidence/compliance-report.json</code></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Fallback Guardrails</h2>
+        <ul>
+          <li>Fallback is allowed only when live compliance tools are blocked.</li>
+          <li>Never skip fail-state evidence when switching modes.</li>
+          <li>Keep the exact sequence: detect -> remediate -> verify pass.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Verification Statement</h2>
+        <p class="bad">If fail state is skipped, the compliance claim is not credible.</p>
+        <p class="ok">Module closes only after pass-state evidence is shown on the same workflow.</p>
+      </section>
+    </main>
+  </body>
+</html>

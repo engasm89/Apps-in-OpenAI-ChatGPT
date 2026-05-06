@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 2 FINAL - End-to-End Build and Test</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #111a2e;
+        --line: #2a3d66;
+        --text: #eaf0ff;
+        --muted: #b8c4ef;
+        --accent: #70a6ff;
+        --ok: #4caf50;
+      }
+      body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); background: linear-gradient(180deg, #09101d 0%, #0f1b35 100%); }
+      main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+      section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+      h1, h2 { margin: 0 0 10px; }
+      p, li { color: var(--muted); line-height: 1.6; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+      .ok { color: var(--ok); font-weight: 700; }
+      .bundle { background: #0d1730; border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; color: var(--text); }
+      code { color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Module 2 FINAL: End-to-End Build and Test (Live-First)</h1>
+        <p><strong>Terminal objective:</strong> Build and test apps using the ChatGPT Apps SDK and MCP.</p>
+        <p>Boundary rule: this module proves build/test evidence; it does not perform Module 3 submission lifecycle operations.</p>
+      </section>
+
+      <section>
+        <h2>Success Criteria</h2>
+        <ul>
+          <li>Show minimal app run path in ChatGPT with discovery and open flow.</li>
+          <li>Show frontend checkpoint evidence (<code>iframe/web component</code> + <code>window.openai</code>).</li>
+          <li>Show MCP server checkpoint evidence (tool registration/request/response shape).</li>
+          <li>Show Inspector request/response verification line pair.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Discovery Path (Evidence-Safe)</h2>
+        <ul>
+          <li>Path A: use in-thread suggestion when it appears.</li>
+          <li>Path B: use Apps directory/search when in-thread suggestion does not appear.</li>
+          <li>No in-thread suggestion alone is not a blocker and does not invalidate the demo.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Live Flow</h2>
+        <ol>
+          <li>Prompt build intent (example: <code>Build a minimal app that returns a daily briefing.</code>).</li>
+          <li>Use discovery Path A or Path B and launch app.</li>
+          <li>Show UI integration checkpoints and server checkpoints.</li>
+          <li>Read one Inspector request line and one response line as proof.</li>
+          <li>Produce handoff bundle for Module 3.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Objective Evidence (Required On Record)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Outline Requirement</th>
+              <th>Proof Artifact</th>
+              <th>Pass Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Build minimal app and run in ChatGPT</td>
+              <td>Intent prompt + open app step + running app state</td>
+              <td><span class="ok">Pass:</span> all 3 shown in one sequence</td>
+            </tr>
+            <tr>
+              <td>Create iframe/web component UI</td>
+              <td>Named UI checkpoint showing component surface loaded</td>
+              <td><span class="ok">Pass:</span> explicit UI checkpoint shown</td>
+            </tr>
+            <tr>
+              <td>Use <code>window.openai</code> frontend integration</td>
+              <td>Connection status or integration callout in runbook narration</td>
+              <td><span class="ok">Pass:</span> integration path stated and shown</td>
+            </tr>
+            <tr>
+              <td>Implement MCP server and handle requests</td>
+              <td>Tool registration + payload handling + response shape checkpoints</td>
+              <td><span class="ok">Pass:</span> all server checkpoints called out</td>
+            </tr>
+            <tr>
+              <td>Verify with MCP Inspector</td>
+              <td>One request line + one response line read on record</td>
+              <td><span class="ok">Pass:</span> line-pair evidence is visible</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Fallback Guardrails</h2>
+        <ul>
+          <li>Use fallback only for real platform blockers, not for missing in-thread suggestions.</li>
+          <li>Keep fallback under 2 minutes and preserve the same objective sequence.</li>
+          <li>Return to live narrative before producing Module 3 handoff bundle.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Demo 3 Handoff Bundle (End of Module 2)</h2>
+        <p>Capture this exact structure before closing Demo 2:</p>
+        <div class="bundle">{
+  "module": "2",
+  "build_evidence": {
+    "prompt_used": "Build a minimal app that returns a daily briefing.",
+    "ui_checkpoints_passed": ["component_surface_loaded", "tool_call_wiring_noted", "structured_render_shown"],
+    "server_checkpoints_passed": ["tool_registered", "input_handled", "response_shape_verified"]
+  },
+  "verification_evidence": {
+    "request_line": "inspector request ...",
+    "response_line": "inspector response ...",
+    "timestamp": "YYYY-MM-DDTHH:mm:ssZ"
+  },
+  "known_limitations": [
+    "Submission/review lifecycle deferred to Module 3",
+    "Compliance fail-fix-pass loop deferred to Module 4"
+  ],
+  "ready_for_demo3": true
+}</div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "module": "2",
+  "demo": "CorrectApp Time Left",
+  "build_evidence": {
+    "server_file": "../time-left-chatgpt-app-master/server/main.py",
+    "widget_file": "../time-left-chatgpt-app-master/web/widget.html",
+    "preview_file": "../time-left-chatgpt-app-master/web/preview.html",
+    "tool_name": "get_time_remaining"
+  },
+  "verification_evidence": {
+    "inspector_command": "npx @modelcontextprotocol/inspector@latest --server-url http://localhost:8000/mcp --transport http",
+    "required_readout": [
+      "One request line for get_time_remaining",
+      "One response line with day/week/month/year fields"
+    ]
+  },
+  "known_limitations": [
+    "Submission and review workflow is out of scope for Module 2",
+    "Publication and maintenance lifecycle starts in Module 3"
+  ],
+  "final_boundary_statement": "Module 2 ends at build and verification readiness; Module 3 begins submission and review lifecycle.",
+  "ready_for_demo3": true
+}

@@ -1,0 +1,204 @@
+{
+  "mcp_inspector_logs": {
+    "session_info": {
+      "timestamp": "2024-01-15T10:00:00.000Z",
+      "server": "daily-briefing-server",
+      "version": "1.0.0",
+      "protocol": "stdio"
+    },
+    "verification_examples": [
+      {
+        "test_name": "basic_tool_call",
+        "timestamp": "2024-01-15T10:01:15.123Z",
+        "request": {
+          "method": "tools/call",
+          "params": {
+            "name": "generate_daily_briefing",
+            "arguments": {
+              "location": "San Francisco",
+              "interests": ["Technology"]
+            }
+          }
+        },
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"date\":\"2024-01-15\",\"location\":\"San Francisco\",\"greeting\":\"Good morning! Here's your daily briefing to start the day right.\",\"sections\":{\"weather\":{\"location\":\"San Francisco\",\"temperature\":\"72°F\",\"condition\":\"Sunny\",\"humidity\":\"45%\",\"wind\":\"10 mph\",\"icon\":\"sunny\"},\"news\":[{\"title\":\"Major Breakthrough in AI Technology Announced\",\"category\":\"Technology\",\"summary\":\"Researchers achieve significant milestone in artificial intelligence capabilities.\",\"url\":\"#\",\"published_at\":\"2024-01-15T10:01:15.123Z\"},{\"title\":\"Global Markets Show Strong Performance\",\"category\":\"Business\",\"summary\":\"Stock markets worldwide demonstrate positive growth trends.\",\"url\":\"#\",\"published_at\":\"2024-01-15T10:01:15.123Z\"},{\"title\":\"New Climate Protection Initiative Launched\",\"category\":\"Environment\",\"summary\":\"International coalition announces ambitious environmental protection program.\",\"url\":\"#\",\"published_at\":\"2024-01-15T10:01:15.123Z\"}],\"calendar\":[{\"time\":\"09:00 AM\",\"title\":\"Daily Team Standup\",\"type\":\"meeting\",\"duration\":\"15 min\",\"attendees\":[\"Team\"]},{\"time\":\"10:30 AM\",\"title\":\"Project Review Meeting\",\"type\":\"meeting\",\"duration\":\"1 hour\",\"attendees\":[\"Project Team\",\"Stakeholders\"]},{\"time\":\"02:00 PM\",\"title\":\"Client Presentation\",\"type\":\"call\",\"duration\":\"45 min\",\"attendees\":[\"Client\",\"Sales Team\"]},{\"time\":\"03:30 PM\",\"title\":\"Development Work\",\"type\":\"work\",\"duration\":\"2 hours\",\"attendees\":[\"Self\"]}],\"recommendations\":[\"Perfect weather for a walk during lunch break!\",\"Check out the latest tech news and AI developments.\",\"Remember to stay hydrated and take regular stretch breaks.\",\"Take a few deep breaths before important meetings.\"]},\"generated_at\":\"2024-01-15T10:01:15.123Z\",\"source\":\"Daily Briefing App\"}"
+            }
+          ]
+        },
+        "duration_ms": 847,
+        "status": "success"
+      },
+      {
+        "test_name": "template_request",
+        "timestamp": "2024-01-15T10:02:30.456Z",
+        "request": {
+          "method": "tools/call",
+          "params": {
+            "name": "get_briefing_template",
+            "arguments": {}
+          }
+        },
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"structure\":{\"header\":{\"date\":\"string\",\"greeting\":\"string\"},\"sections\":{\"weather\":\"object\",\"news\":\"array\",\"calendar\":\"array\",\"recommendations\":\"array\"},\"footer\":{\"generated_at\":\"string\",\"source\":\"string\"}}}"
+            }
+          ]
+        },
+        "duration_ms": 234,
+        "status": "success"
+      },
+      {
+        "test_name": "parameter_validation",
+        "timestamp": "2024-01-15T10:03:45.789Z",
+        "request": {
+          "method": "tools/call",
+          "params": {
+            "name": "generate_daily_briefing",
+            "arguments": {
+              "date": "invalid-date",
+              "location": "New York"
+            }
+          }
+        },
+        "response": {
+          "error": {
+            "code": -32603,
+            "message": "Internal error: Invalid date format. Use YYYY-MM-DD.",
+            "data": {
+              "parameter": "date",
+              "received": "invalid-date",
+              "expected": "YYYY-MM-DD format"
+            }
+          }
+        },
+        "duration_ms": 156,
+        "status": "error"
+      },
+      {
+        "test_name": "complex_parameters",
+        "timestamp": "2024-01-15T10:05:00.012Z",
+        "request": {
+          "method": "tools/call",
+          "params": {
+            "name": "generate_daily_briefing",
+            "arguments": {
+              "date": "2024-12-25",
+              "location": "New York",
+              "interests": ["Technology", "Business", "Health", "Environment"]
+            }
+          }
+        },
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"date\":\"2024-12-25\",\"location\":\"New York\",\"greeting\":\"Good morning! Here's your daily briefing to start the day right.\",\"sections\":{\"weather\":{\"location\":\"New York\",\"temperature\":\"38°F\",\"condition\":\"Partly Cloudy\",\"humidity\":\"62%\",\"wind\":\"15 mph\",\"icon\":\"partly_cloudy\"},\"news\":[{\"title\":\"Major Breakthrough in AI Technology Announced\",\"category\":\"Technology\",\"summary\":\"Researchers achieve significant milestone in artificial intelligence capabilities.\",\"url\":\"#\",\"published_at\":\"2024-12-25T10:05:00.012Z\"},{\"title\":\"Global Markets Show Strong Performance\",\"category\":\"Business\",\"summary\":\"Stock markets worldwide demonstrate positive growth trends.\",\"url\":\"#\",\"published_at\":\"2024-12-25T10:05:00.012Z\"},{\"title\":\"Healthcare Innovation Shows Promise\",\"category\":\"Health\",\"summary\":\"New medical treatment demonstrates positive results in clinical trials.\",\"url\":\"#\",\"published_at\":\"2024-12-25T10:05:00.012Z\"},{\"title\":\"New Climate Protection Initiative Launched\",\"category\":\"Environment\",\"summary\":\"International coalition announces ambitious environmental protection program.\",\"url\":\"#\",\"published_at\":\"2024-12-25T10:05:00.012Z\"}],\"calendar\":[{\"time\":\"09:00 AM\",\"title\":\"Daily Team Standup\",\"type\":\"meeting\",\"duration\":\"15 min\",\"attendees\":[\"Team\"]},{\"time\":\"10:30 AM\",\"title\":\"Project Review Meeting\",\"type\":\"meeting\",\"duration\":\"1 hour\",\"attendees\":[\"Project Team\",\"Stakeholders\"]},{\"time\":\"02:00 PM\",\"title\":\"Client Presentation\",\"type\":\"call\",\"duration\":\"45 min\",\"attendees\":[\"Client\",\"Sales Team\"]},{\"time\":\"03:30 PM\",\"title\":\"Development Work\",\"type\":\"work\",\"duration\":\"2 hours\",\"attendees\":[\"Self\"]}],\"recommendations\":[\"Don't forget your umbrella today!\",\"Check out the latest tech news and AI developments.\",\"Review your quarterly goals and progress this afternoon.\",\"Take a few deep breaths before important meetings.\"]},\"generated_at\":\"2024-12-25T10:05:00.012Z\",\"source\":\"Daily Briefing App\"}"
+            }
+          ]
+        },
+        "duration_ms": 1023,
+        "status": "success"
+      },
+      {
+        "test_name": "empty_parameters",
+        "timestamp": "2024-01-15T10:06:15.345Z",
+        "request": {
+          "method": "tools/call",
+          "params": {
+            "name": "generate_daily_briefing",
+            "arguments": {}
+          }
+        },
+        "response": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"date\":\"2024-01-15\",\"location\":\"San Francisco\",\"greeting\":\"Good morning! Here's your daily briefing to start the day right.\",\"sections\":{\"weather\":{\"location\":\"San Francisco\",\"temperature\":\"68°F\",\"condition\":\"Sunny\",\"humidity\":\"42%\",\"wind\":\"8 mph\",\"icon\":\"sunny\"},\"news\":[{\"title\":\"Major Breakthrough in AI Technology Announced\",\"category\":\"Technology\",\"summary\":\"Researchers achieve significant milestone in artificial intelligence capabilities.\",\"url\":\"#\",\"published_at\":\"2024-01-15T10:06:15.345Z\"},{\"title\":\"Global Markets Show Strong Performance\",\"category\":\"Business\",\"summary\":\"Stock markets worldwide demonstrate positive growth trends.\",\"url\":\"#\",\"published_at\":\"2024-01-15T10:06:15.345Z\"},{\"title\":\"New Climate Protection Initiative Launched\",\"category\":\"Environment\",\"summary\":\"International coalition announces ambitious environmental protection program.\",\"url\":\"#\",\"published_at\":\"2024-01-15T10:06:15.345Z\"}],\"calendar\":[{\"time\":\"09:00 AM\",\"title\":\"Daily Team Standup\",\"type\":\"meeting\",\"duration\":\"15 min\",\"attendees\":[\"Team\"]},{\"time\":\"10:30 AM\",\"title\":\"Project Review Meeting\",\"type\":\"meeting\",\"duration\":\"1 hour\",\"attendees\":[\"Project Team\",\"Stakeholders\"]},{\"time\":\"02:00 PM\",\"title\":\"Client Presentation\",\"type\":\"call\",\"duration\":\"45 min\",\"attendees\":[\"Client\",\"Sales Team\"]},{\"time\":\"03:30 PM\",\"title\":\"Development Work\",\"type\":\"work\",\"duration\":\"2 hours\",\"attendees\":[\"Self\"]}],\"recommendations\":[\"Perfect weather for a walk during lunch break!\",\"Check out the latest tech news and AI developments.\",\"Remember to stay hydrated and take regular stretch breaks.\",\"Take a few deep breaths before important meetings.\"]},\"generated_at\":\"2024-01-15T10:06:15.345Z\",\"source\":\"Daily Briefing App\"}"
+            }
+          ]
+        },
+        "duration_ms": 765,
+        "status": "success"
+      }
+    ],
+    "performance_metrics": {
+      "total_requests": 5,
+      "successful_requests": 4,
+      "failed_requests": 1,
+      "average_response_time_ms": 605,
+      "min_response_time_ms": 156,
+      "max_response_time_ms": 1023,
+      "success_rate": 80.0
+    },
+    "error_analysis": [
+      {
+        "error_type": "parameter_validation",
+        "count": 1,
+        "examples": [
+          {
+            "timestamp": "2024-01-15T10:03:45.789Z",
+            "parameter": "date",
+            "value": "invalid-date",
+            "error_message": "Invalid date format. Use YYYY-MM-DD."
+          }
+        ]
+      }
+    ],
+    "tool_usage_statistics": {
+      "generate_daily_briefing": {
+        "calls": 4,
+        "successes": 3,
+        "failures": 1,
+        "average_duration_ms": 697.75
+      },
+      "get_briefing_template": {
+        "calls": 1,
+        "successes": 1,
+        "failures": 0,
+        "average_duration_ms": 234
+      }
+    },
+    "demo_verification_checklist": {
+      "server_health": {
+        "status": "passed",
+        "timestamp": "2024-01-15T10:00:00.000Z",
+        "details": "Server responded to health check"
+      },
+      "tool_registration": {
+        "status": "passed",
+        "timestamp": "2024-01-15T10:00:30.000Z",
+        "details": "2 tools registered successfully"
+      },
+      "basic_functionality": {
+        "status": "passed",
+        "timestamp": "2024-01-15T10:01:15.123Z",
+        "details": "Basic daily briefing generation works"
+      },
+      "parameter_validation": {
+        "status": "passed",
+        "timestamp": "2024-01-15T10:03:45.789Z",
+        "details": "Invalid parameters properly rejected"
+      },
+      "template_structure": {
+        "status": "passed",
+        "timestamp": "2024-01-15T10:02:30.456Z",
+        "details": "Template endpoint returns correct structure"
+      },
+      "complex_scenarios": {
+        "status": "passed",
+        "timestamp": "2024-01-15T10:05:00.012Z",
+        "details": "Multiple interests and custom date handled correctly"
+      },
+      "performance": {
+        "status": "warning",
+        "timestamp": "2024-01-15T10:06:15.345Z",
+        "details": "Some requests exceed 1000ms threshold"
+      }
+    }
+  }
+}

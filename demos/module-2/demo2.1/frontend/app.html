@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo 2.1 Todo App Launcher</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 14px;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #020617;
+        color: #e2e8f0;
+      }
+      .card {
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+        background: #0f172a;
+      }
+      .hint {
+        color: #cbd5e1;
+        font-size: 13px;
+      }
+      iframe {
+        width: 100%;
+        height: 720px;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        background: #111827;
+      }
+      code {
+        color: #93c5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Demo 2.1 Local Launcher (Todo MCP)</h1>
+      <p class="hint">
+        This page hosts the widget in an iframe for local recording fallback.
+        Backend expected at <code>http://localhost:8787</code>.
+      </p>
+      <p class="hint">
+        In ChatGPT runtime, the same widget shows <code>window.openai</code> availability.
+      </p>
+    </div>
+    <iframe src="./widget.html?backend=http://localhost:8787" title="Demo 2.1 Widget"></iframe>
+  </body>
+</html>

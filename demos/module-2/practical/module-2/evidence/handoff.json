@@ -1,0 +1,26 @@
+{
+  "module": "2",
+  "build_evidence": {
+    "prompt_used": "Build a minimal app that returns a daily briefing.",
+    "ui_checkpoints_passed": [
+      "component_surface_loaded",
+      "tool_call_wiring_noted",
+      "structured_render_shown"
+    ],
+    "server_checkpoints_passed": [
+      "tool_registered",
+      "input_handled",
+      "response_shape_verified"
+    ]
+  },
+  "verification_evidence": {
+    "request_line": "{\"location\":\"San Francisco\",\"interests\":[\"Technology\",\"OpenAI\"]}",
+    "response_line": "{\"location\":\"San Francisco\",\"source\":\"Practical Module 2 Backend\"}",
+    "timestamp": "2026-04-22T12:46:12.839Z"
+  },
+  "known_limitations": [
+    "Submission/review lifecycle deferred to Module 3",
+    "Compliance fail-fix-pass loop deferred to Module 4"
+  ],
+  "ready_for_demo3": true
+}

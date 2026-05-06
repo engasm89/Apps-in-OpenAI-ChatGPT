@@ -1,0 +1,38 @@
+{
+  "objectiveCoverage": {
+    "discovery": true,
+    "invocation": true,
+    "interactiveElements": [
+      "map",
+      "itinerary",
+      "visual"
+    ]
+  },
+  "events": [
+    {
+      "type": "discovery_prompt",
+      "payload": "Plan a 2-day Dubai trip with cafes and beaches.",
+      "timestamp": "2026-04-22T10:12:25.751Z"
+    },
+    {
+      "type": "invocation_suggestion",
+      "payload": "Suggested app: City Explorer",
+      "timestamp": "2026-04-22T10:12:25.752Z"
+    },
+    {
+      "type": "interaction",
+      "payload": "map",
+      "timestamp": "2026-04-22T10:12:25.752Z"
+    },
+    {
+      "type": "interaction",
+      "payload": "itinerary",
+      "timestamp": "2026-04-22T10:12:25.752Z"
+    },
+    {
+      "type": "interaction",
+      "payload": "visual",
+      "timestamp": "2026-04-22T10:12:25.752Z"
+    }
+  ]
+}

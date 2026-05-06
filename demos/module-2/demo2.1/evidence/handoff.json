@@ -1,0 +1,24 @@
+{
+  "module": "2.1",
+  "app": "todo-mcp-demo",
+  "build_evidence": {
+    "frontend_surface": "widget rendered in local launcher iframe",
+    "runtime_bridge": "window.openai status shown in widget",
+    "backend_tools": [
+      "add_todo",
+      "list_todos",
+      "complete_todo",
+      "delete_todo"
+    ]
+  },
+  "verification_evidence": {
+    "api_verification_file": "evidence/verification.json",
+    "tool_trace_file": "evidence/tool-trace.json",
+    "inspector_required": "Read one request line and one response line"
+  },
+  "known_limitations": [
+    "In-memory todo state resets when backend restarts",
+    "Submission and review lifecycle intentionally deferred to Module 3"
+  ],
+  "ready_for_demo3": true
+}

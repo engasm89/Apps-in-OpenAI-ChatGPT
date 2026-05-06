@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 1 FINAL - Apps in Conversation</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: #111a2e;
+        --line: #2a3d66;
+        --text: #eaf0ff;
+        --muted: #b8c4ef;
+        --accent: #70a6ff;
+        --ok: #4caf50;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: var(--text);
+        background: linear-gradient(180deg, #09101d 0%, #0f1b35 100%);
+      }
+      main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+      section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+      h1, h2, h3 { margin: 0 0 10px; }
+      p, li { color: var(--muted); line-height: 1.6; }
+      .trust { border-left: 3px solid var(--accent); padding-left: 10px; color: var(--text); }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+      th { color: var(--text); }
+      .ok { color: var(--ok); font-weight: 700; }
+      code { color: var(--text); }
+      @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Module 1 FINAL: Apps in Conversation (Live-First)</h1>
+        <p><strong>Terminal objective:</strong> Design and implement interactive apps that integrate naturally into ChatGPT conversations.</p>
+        <p class="trust">Primary mode is live ChatGPT. Fallback is allowed only for hard platform blockers and must return to live narrative.</p>
+      </section>
+
+      <section>
+        <h2>Success Criteria</h2>
+        <ul>
+          <li>Show discovery and invocation in one continuous conversation flow.</li>
+          <li>Show at least three interactive elements in the app surface.</li>
+          <li>State one clear reason this feels native versus text-only responses.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Live Flow</h2>
+        <ol>
+          <li>Prompt with realistic intent (example: <code>Plan a 2-day Dubai trip with cafes and beaches</code>).</li>
+          <li>Use discovery Path A (in-thread suggestion) or Path B (Apps directory/search).</li>
+          <li>Open app in context and demonstrate map-style view, playlist-style itinerary, and visual card style.</li>
+          <li>Close with one sentence that explains native-chat value.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Objective Evidence (Required On Record)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Outline Requirement</th>
+              <th>Proof Artifact</th>
+              <th>Pass Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Run existing app in ChatGPT from discovery to invocation</td>
+              <td>Prompt line + app suggestion/open step in same thread</td>
+              <td><span class="ok">Pass:</span> both are shown sequentially in one flow</td>
+            </tr>
+            <tr>
+              <td>Show interactive elements in one conversation</td>
+              <td>Three interactions: map/pins, playlist/steps, visual cards</td>
+              <td><span class="ok">Pass:</span> all three shown, not just one tab</td>
+            </tr>
+            <tr>
+              <td>Demonstrate natural integration is achievable</td>
+              <td>Narration sentence comparing app interaction vs text-only output</td>
+              <td><span class="ok">Pass:</span> explicit rationale spoken on record</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="grid">
+        <div>
+          <h2>Fallback Guardrails</h2>
+          <ul>
+            <li>No in-thread suggestion alone is not a blocker.</li>
+            <li>Use fallback only for real platform interruption.</li>
+            <li>Keep fallback segment under 2 minutes.</li>
+            <li>Return to live narrative before module close.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Handoff to Module 2</h2>
+          <p>Carry forward these artifacts:</p>
+          <ul>
+            <li>User intent prompt pattern used for app discovery.</li>
+            <li>In-conversation invocation proof pattern.</li>
+            <li>Expectation that demo proof must be visible, not implied.</li>
+          </ul>
+          <p>Next module adds build/test evidence (iframe + MCP + Inspector).</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

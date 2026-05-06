@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practical Module 2 Frontend</title>
+    <style>
+      body { font-family: Inter, Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 16px; }
+      .row { display: flex; gap: 8px; margin-bottom: 10px; }
+      input { padding: 8px; flex: 1; }
+      button { padding: 8px 12px; }
+      pre { background: #111827; color: #f3f4f6; padding: 12px; border-radius: 8px; overflow: auto; }
+      .ok { color: #065f46; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <h1>Module 2 Practical Frontend</h1>
+    <p>This frontend performs real tool calls against the practical backend.</p>
+    <div class="row">
+      <input id="location" value="San Francisco" />
+      <input id="interests" value="Technology,OpenAI" />
+      <button id="runBtn">Generate Briefing</button>
+    </div>
+    <p id="status">Status: idle</p>
+    <h3>Response</h3>
+    <pre id="out">{}</pre>
+    <script>
+      const runBtn = document.getElementById("runBtn");
+      const out = document.getElementById("out");
+      const status = document.getElementById("status");
+
+      runBtn.addEventListener("click", async () => {
+        status.textContent = "Status: calling backend...";
+        const location = document.getElementById("location").value.trim();
+        const interests = document
+          .getElementById("interests")
+          .value
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean);
+
+        const response = await fetch("http://localhost:3102/tools/generate_daily_briefing", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ location, interests })
+        });
+        const data = await response.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        status.innerHTML = 'Status: <span class="ok">backend call complete</span>';
+      });
+    </script>
+  </body>
+</html>

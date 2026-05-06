@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-04-22T12:46:12.839Z",
+  "request": {
+    "location": "San Francisco",
+    "interests": [
+      "Technology",
+      "OpenAI"
+    ]
+  },
+  "response": {
+    "date": "2026-04-22",
+    "location": "San Francisco",
+    "greeting": "Here is your practical daily briefing.",
+    "sections": {
+      "weather": {
+        "location": "San Francisco",
+        "temperature": "71F",
+        "condition": "Partly Cloudy",
+        "humidity": "48%",
+        "wind": "9 mph"
+      },
+      "news": [
+        {
+          "title": "AI tooling standards improve reliability",
+          "category": "Technology",
+          "summary": "Teams are standardizing verification-first build pipelines."
+        }
+      ],
+      "calendar": [
+        {
+          "time": "09:00 AM",
+          "title": "Demo prep",
+          "type": "work"
+        },
+        {
+          "time": "01:00 PM",
+          "title": "Module review",
+          "type": "review"
+        }
+      ],
+      "recommendations": [
+        "Prioritize Technology briefing details in today's demo."
+      ]
+    },
+    "generated_at": "2026-04-22T12:46:12.833Z",
+    "source": "Practical Module 2 Backend"
+  },
+  "checks": {
+    "hasSections": true,
+    "hasWeather": true,
+    "hasRecommendations": true
+  }
+}

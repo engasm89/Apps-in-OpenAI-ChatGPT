@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Module 3 FINAL - Time Left Listing Lifecycle</title>
+    <style>
+      :root { --bg: #0b1220; --panel: #111a2e; --line: #2a3d66; --text: #eaf0ff; --muted: #b8c4ef; --ok: #4caf50; }
+      body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--text); background: linear-gradient(180deg, #09101d 0%, #0f1b35 100%); }
+      main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+      section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+      h1, h2 { margin: 0 0 10px; }
+      p, li { color: var(--muted); line-height: 1.6; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+      .ok { color: var(--ok); font-weight: 700; }
+      code { color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h1>Module 3 FINAL: Time Left Listing Lifecycle (Live-First)</h1>
+        <p><strong>Terminal objective:</strong> Publish, review, and maintain the Time Left app listing.</p>
+        <p>Boundary rule: Module 2 proved build/verification; Module 3 proves listing lifecycle; Module 4 handles compliance fail-fix-pass.</p>
+      </section>
+
+      <section>
+        <h2>Success Criteria</h2>
+        <ul>
+          <li>Show Time Left submission package readiness with concrete checks.</li>
+          <li>Show one review feedback item and one remediation action.</li>
+          <li>Show one post-launch maintenance iteration and completion evidence.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Discovery Path (Evidence-Safe)</h2>
+        <ul>
+          <li>Path A: continue from Module 2 handoff (`ready_for_demo3: true`).</li>
+          <li>Path B: load listing context from app metadata and lifecycle evidence.</li>
+          <li>Never switch app identity away from Time Left.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Live Flow</h2>
+        <ol>
+          <li>Load submission workflow using Module 2 handoff artifacts.</li>
+          <li>Run submission checks (metadata, visuals, reliability notes).</li>
+          <li>Handle a review feedback item and apply one correction.</li>
+          <li>Show maintenance update sequence (triage -> ship -> release note).</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Objective Evidence (Required On Record)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Outline Requirement</th>
+              <th>Proof Artifact</th>
+              <th>Pass Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Package Time Left app for submission with accurate listing details</td>
+              <td>Submission checklist for metadata, visuals, description, and tool naming</td>
+              <td><span class="ok">Pass:</span> all submission fields shown complete</td>
+            </tr>
+            <tr>
+              <td>Meet quality and reliability standards</td>
+              <td>Reliability evidence callout (latency and error handling notes)</td>
+              <td><span class="ok">Pass:</span> quality checks explicitly acknowledged</td>
+            </tr>
+            <tr>
+              <td>Show permission transparency for Time Left workflow</td>
+              <td>Review feedback line tied to permission and scope clarity</td>
+              <td><span class="ok">Pass:</span> one transparency fix shown</td>
+            </tr>
+            <tr>
+              <td>Comply with review and verification process</td>
+              <td>Before/after review state after applying feedback fix</td>
+              <td><span class="ok">Pass:</span> state transition is visible</td>
+            </tr>
+            <tr>
+              <td>Iterate post-launch using user and system feedback</td>
+              <td>Maintenance update shipped with update notes</td>
+              <td><span class="ok">Pass:</span> one shipped iteration demonstrated</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Execution Commands</h2>
+        <ul>
+          <li>Generate evidence: <code>node scripts/run-demo3-evidence.js</code></li>
+          <li>Validate continuity: <code>node scripts/validate-demo3-continuity.js</code></li>
+          <li>Primary artifact: <code>demos/module-3/evidence/lifecycle.json</code></li>
+          <li>Live presenter script: <code>demos/module-3/RECORDING_GUIDE_DEMO3.html</code></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Fallback Guardrails</h2>
+        <ul>
+          <li>Fallback is allowed only when listing or review surfaces are inaccessible live.</li>
+          <li>Preserve lifecycle order: readiness -> feedback fix -> maintenance evidence.</li>
+          <li>Return to live framing before module close.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Handoff to Module 4</h2>
+        <ul>
+          <li>Bring forward permission/privacy wording fixes from the review loop.</li>
+          <li>Carry maintenance changelog entries that may have compliance impact.</li>
+          <li>Mark unresolved risk items for Module 4 policy/privacy audit.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

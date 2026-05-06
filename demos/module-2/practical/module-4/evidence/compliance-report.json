@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-04-22T12:06:32.926Z",
+  "phase1_fail_state": {
+    "score": 40,
+    "status": "fail",
+    "violations": [
+      {
+        "id": "hidden_tracking",
+        "severity": "critical",
+        "message": "Hidden tracking identifiers detected."
+      },
+      {
+        "id": "missing_explicit_consent",
+        "severity": "critical",
+        "message": "Explicit consent is required for data usage."
+      }
+    ]
+  },
+  "remediation": {
+    "removedHiddenTracking": true,
+    "enabledExplicitConsent": true
+  },
+  "phase2_pass_state": {
+    "score": 100,
+    "status": "pass",
+    "violations": []
+  },
+  "privacyByDesign": {
+    "originalData": {
+      "userId": "user-001",
+      "email": "demo@example.com",
+      "phone": "+1-555-0100",
+      "preferences": [
+        "Technology"
+      ],
+      "interests": [
+        "OpenAI"
+      ],
+      "location": "San Francisco"
+    },
+    "minimizedData": {
+      "userId": "user-001",
+      "preferences": [
+        "Technology"
+      ],
+      "interests": [
+        "OpenAI"
+      ],
+      "location": "San Francisco"
+    },
+    "anonymizedData": {
+      "userId": "user_-4fdpsh",
+      "email": "demo@example.com",
+      "phone": "+1-555-0100",
+      "preferences": [
+        "Technology"
+      ],
+      "interests": [
+        "OpenAI"
+      ],
+      "location": "San Francisco"
+    },
+    "privacyImpact": {
+      "score": 50,
+      "level": "poor",
+      "sensitiveFieldsCollected": 2,
+      "totalFieldsCollected": 6,
+      "recommendations": [
+        {
+          "priority": "high",
+          "category": "data_minimization",
+          "action": "Remove sensitive data collection",
+          "details": "Eliminate collection of 2 sensitive fields"
+        },
+        {
+          "priority": "medium",
+          "category": "data_minimization",
+          "action": "Reduce data collection scope",
+          "details": "Limit data collection to essential functionality only"
+        }
+      ]
+    }
+  }
+}

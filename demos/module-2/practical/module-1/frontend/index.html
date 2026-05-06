@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practical Module 1 Interaction App</title>
+    <style>
+      body { font-family: Inter, Arial, sans-serif; max-width: 960px; margin: 20px auto; padding: 0 16px; }
+      .chat { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; min-height: 80px; margin-bottom: 12px; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+      .panel { display: none; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; }
+      .panel.active { display: block; }
+      button { padding: 8px 12px; }
+      pre { background: #111827; color: #f3f4f6; padding: 12px; border-radius: 8px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Module 1 Practical App</h1>
+    <p>Run discovery to invocation and interact with map, itinerary, and visual views.</p>
+    <div class="chat" id="chatLog"></div>
+    <div class="tabs">
+      <button data-panel="map">Map</button>
+      <button data-panel="itinerary">Itinerary</button>
+      <button data-panel="visual">Visual Cards</button>
+      <button id="exportBtn">Export Interaction Evidence</button>
+    </div>
+    <div class="panel active" id="map">
+      <ul>
+        <li>Jumeirah Beach</li>
+        <li>Al Fahidi</li>
+        <li>Dubai Marina</li>
+      </ul>
+    </div>
+    <div class="panel" id="itinerary">
+      <ol>
+        <li>Day 1: Beach + cafe route</li>
+        <li>Day 2: Marina + old town walk</li>
+      </ol>
+    </div>
+    <div class="panel" id="visual">
+      <p>[Card] Beach vibes</p>
+      <p>[Card] Cafe picks</p>
+      <p>[Card] Cultural stops</p>
+    </div>
+    <h3>Interaction Evidence (local browser state)</h3>
+    <pre id="evidence"></pre>
+    <script>
+      const events = [];
+      const chatLog = document.getElementById("chatLog");
+      const evidence = document.getElementById("evidence");
+      const prompt = "Plan a 2-day Dubai trip with cafes and beaches.";
+      const suggestion = "Suggested app: City Explorer";
+
+      function record(type, payload) {
+        events.push({ type, payload, timestamp: new Date().toISOString() });
+        evidence.textContent = JSON.stringify(events, null, 2);
+      }
+
+      chatLog.textContent = `User: ${prompt}\nAssistant: ${suggestion}\nAction: Open App`;
+      record("discovery_prompt", prompt);
+      record("invocation_suggestion", suggestion);
+      record("app_opened", true);
+
+      document.querySelectorAll("[data-panel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panelId = btn.getAttribute("data-panel");
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          document.getElementById(panelId).classList.add("active");
+          record("interaction", panelId);
+        });
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(events, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "module1-events.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    </script>
+  </body>
+</html>

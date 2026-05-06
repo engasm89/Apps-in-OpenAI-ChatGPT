@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practical Module 3 Lifecycle Dashboard</title>
+    <style>
+      body { font-family: Inter, Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 16px; }
+      button { padding: 8px 12px; margin-bottom: 10px; }
+      pre { background: #111827; color: #f3f4f6; padding: 12px; border-radius: 8px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Module 3 Practical Dashboard</h1>
+    <p>Shows submission/review/maintenance evidence produced by backend lifecycle run.</p>
+    <button id="loadBtn">Load lifecycle.json</button>
+    <pre id="out">Click to load evidence...</pre>
+    <script>
+      document.getElementById("loadBtn").addEventListener("click", async () => {
+        const res = await fetch("../evidence/lifecycle.json");
+        const data = await res.json();
+        document.getElementById("out").textContent = JSON.stringify(data, null, 2);
+      });
+    </script>
+  </body>
+</html>
